@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_projects/core/di/service_locator.dart';
 import 'package:flutter_projects/features/auth/data/auth_service.dart';
+import 'package:flutter_projects/features/jobs/presentation/ui/job_screen.dart';
 
 import 'core/routes/app_router.dart';
 import 'core/routes/app_routes.dart';
@@ -13,7 +14,7 @@ class SkillRadarApp extends StatelessWidget {
     return MaterialApp(
       title: 'SkillRadar',
       debugShowCheckedModeBanner: false,
-      initialRoute: _getInitialPage(),
+      initialRoute: AppRoutes.jobScreen,
       onGenerateRoute: AppRouter.onGenerateRoutes,
     );
   }

@@ -11,19 +11,21 @@ class JobRepo {
   JobRepo(this._dio);
 
   Future<ApiResult<JobSearchResponse>> fetchJobs ({
-    required String targetRole,
-    required String seniority,
-    int limit = 20,
-    int offset = 0,
+    String? query,
+    String? seniority,
+    String? employmentType,
+    String? country ,
+    int page = 1,
 }) async{
     try{
       final response = await _dio.get(
         ApiConstant.searchJobs,
         queryParameters: {
-          ApiConstant.queryKeyword:targetRole,
-          ApiConstant.querySeniority:seniority,
-          ApiConstant.queryLimit: limit,
-          ApiConstant.queryOffset: offset,
+          if (query != null && query.isNotEmpty) ApiConstant.queryKeyword: query,
+          if (seniority != null) ApiConstant.querySeniority: seniority,
+          if (employmentType != null) ApiConstant.queryEmploymentType: employmentType,
+          if (country != null) ApiConstant.queryCountry: country,
+          ApiConstant.queryPage: page,
         },
       );
       return Success(

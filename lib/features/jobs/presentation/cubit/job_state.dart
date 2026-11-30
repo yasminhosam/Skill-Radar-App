@@ -15,9 +15,15 @@ class JobLoading extends JobState {
 class JobSuccess extends JobState {
   final List<Job> jobs;
   final int totalCount;
+  final int page;
+  final bool hasMore;
 
-  const JobSuccess({required this.jobs, required this.totalCount});
-}
+  const JobSuccess({
+    required this.jobs,
+    required this.totalCount,
+    this.page = 1,
+    this.hasMore = false,
+  });}
 
 class JobEmpty extends JobState {
   const JobEmpty();

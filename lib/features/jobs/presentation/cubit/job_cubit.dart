@@ -9,18 +9,20 @@ class JobCubit extends Cubit<JobState> {
   JobCubit(this._jobRepo) : super(const JobInitial());
 
   Future<void> fetchJobs({
-    required String targetRole,
-    required String seniority,
-    int limit = 20,
-    int offset = 0,
+    String? query,
+    String? seniority,
+    String? employmentType,
+    String? country,
+    int page = 1,
   }) async {
     emit(const JobLoading());
 
     final result = await _jobRepo.fetchJobs(
-      targetRole: targetRole,
+      query: query,
       seniority: seniority,
-      limit: limit,
-      offset: offset,
+      employmentType: employmentType,
+      page: page,
+      country: country
     );
     if (isClosed) return;
 
@@ -30,11 +32,15 @@ class JobCubit extends Cubit<JobState> {
           emit(const JobEmpty());
 
         }else{
-          emit(JobSuccess(jobs: data.jobs, totalCount: data.totalCount));
+          emit(JobSuccess(
+            jobs: data.jobs,
+            totalCount: data.totalCount,
+            page: page,
+            hasMore: data.jobs.length < data.totalCount,
+          ));
         }
       case Failure(message: final message):
         emit(JobError(message));
-        break;
     }
   }
 }
